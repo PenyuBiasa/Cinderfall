@@ -4,23 +4,15 @@ public class CoverController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private WaterCannon cannon;
-    [SerializeField] private Transform playerVisual;
-
-    [Header("Visual")]
-    [SerializeField] private Vector3 coverOffset = new Vector3(0f, -0.6f, 0f);
+    [SerializeField] private Animator animator;
 
     // Public (read-only): dibaca HeatWaveManager
     public bool IsInCover => !cannon.IsSpraying;
 
-    private Vector3 standingPosition;
-
-    private void Awake()
-    {
-        standingPosition = playerVisual.localPosition;
-    }
+    private static readonly int IsSprayingHash = Animator.StringToHash("IsSpraying");
 
     private void Update()
     {
-        playerVisual.localPosition = IsInCover ? standingPosition + coverOffset : standingPosition;
+        animator.SetBool(IsSprayingHash, cannon.IsSpraying);
     }
 }
