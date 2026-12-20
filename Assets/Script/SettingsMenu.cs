@@ -12,8 +12,8 @@ public class SettingsMenu : MonoBehaviour
         float savedVolume = PlayerPrefs.GetFloat(VolumeKey, 1f);
         AudioListener.volume = savedVolume;
 
-        volumeSlider.SetValueWithoutNotify(savedVolume);
-        volumeSlider.onValueChanged.AddListener(SetVolume);
+        // volumeSlider.SetValueWithoutNotify(savedVolume);
+        // volumeSlider.onValueChanged.AddListener(SetVolume);
     }
 
     public void SetVolume(float value)

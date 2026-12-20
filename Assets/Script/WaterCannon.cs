@@ -5,7 +5,7 @@ public class WaterCannon : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform nozzle;
     [SerializeField] private Transform crosshair;
-    [SerializeField] private LineRenderer stream;
+    [SerializeField] private WaterStreamVisual visual;
     [SerializeField] private LayerMask fireLayer;
     [SerializeField] private UpgradeManager upgrades;
     [SerializeField] private WaterTank tank;
@@ -23,9 +23,6 @@ public class WaterCannon : MonoBehaviour
     {
         cam = Camera.main;
         Cursor.visible = false;
-        stream.useWorldSpace = true;
-        stream.positionCount = 2;
-        stream.enabled = false;
     }
 
     private void Update()
@@ -33,7 +30,7 @@ public class WaterCannon : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
         {
             IsSpraying = false;
-            stream.enabled = false;
+            visual.Hide();
             return;
         }
 
@@ -41,7 +38,7 @@ public class WaterCannon : MonoBehaviour
         if (Time.timeScale == 0f)
         {
             IsSpraying = false;
-            stream.enabled = false;
+            visual.Hide();
             return;
         }
 
@@ -57,12 +54,14 @@ public class WaterCannon : MonoBehaviour
 
         // Tahan klik kiri untuk menyemprot
         IsSpraying = tank.Tick(Input.GetMouseButton(0), Time.deltaTime);
-        stream.enabled = IsSpraying;
 
-        if (!IsSpraying) return;
+        if (!IsSpraying)
+        {
+            visual.Hide();
+            return;
+        }
 
-        stream.SetPosition(0, nozzle.position);
-        stream.SetPosition(1, mouse);
+        visual.Show(nozzle.position, mouse);
 
         float damage = damagePerSecond * upgrades.DamageMultiplier;
         float radius = sprayRadius;

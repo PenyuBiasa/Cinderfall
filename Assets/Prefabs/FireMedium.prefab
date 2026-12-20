@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7770439853491527625}
   - component: {fileID: 358500386246676255}
   - component: {fileID: 8372479885889947520}
+  - component: {fileID: 1352618929061873720}
   m_Layer: 3
   m_Name: FireMedium
   m_TagString: Untagged
@@ -135,5 +136,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   size: 1
   maxHP: 50
-  burnRate: 0.8
+  burnRate: 0.3
   forestRecovery: 1.5
+--- !u!114 &1352618929061873720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4177898975326495536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beccfb292f648a440a8ea3f1aef4af3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: 393379878f1f5514ea03b1c31b7872fd, type: 2}
+  sortingOrder: 3
+  scale: 5
+  smallMul: 1
+  mediumMul: 1.4
+  bossMul: 2.2
+  shrinkWithHP: 1
+  minHpScale: 0.55
+  hideSprites: 1
+  intensity: 1
+  bodyRate: 42
+  chunkRate: 5
+  sparkRate: 26
+  rim: {r: 0.9, g: 0.24, b: 0.04, a: 1}
+  body: {r: 0.8, g: 0.5, b: 0.12, a: 1}
+  core: {r: 0.55, g: 0.5, b: 0.28, a: 1}
+  spark: {r: 1, g: 0.5, b: 0.15, a: 1}
+  noiseScale: 1.6
+  warp: 0.9
+  threshold: 0
+  dissolve: 0.85
+  scrollSpeed: 1.2
+  flashHold: 0.15
+  blinkHz: 14
+  flashDim: 0.2
+  flashStrength: 1
+  flashColor: {r: 1.6, g: 1.5, b: 1.2, a: 1}

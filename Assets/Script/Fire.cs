@@ -25,12 +25,15 @@ public class Fire : MonoBehaviour
     // Public: dibaca GameManager
     public float BurnRate => burnRate;
 
-    // Public (read-only): dibaca BossHealthBar
+    // Public (read-only): dibaca BossHealthBar dan FireVFX
     public FireSize Size => size;
     public float HP01 => Mathf.Clamp01(hp / maxHP);
 
     // Public: di-subscribe WaveSpawner
     public event Action<Fire> Died;
+
+    // Public: di-subscribe FireVFX (flash saat kena air)
+    public event Action<float> Damaged;
 
     private void Awake()
     {
@@ -53,6 +56,7 @@ public class Fire : MonoBehaviour
         if (isDead) return;
 
         hp -= amount;
+        Damaged?.Invoke(amount);
         if (hp <= 0f) Die();
     }
 
