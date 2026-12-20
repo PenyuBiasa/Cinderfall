@@ -76,6 +76,9 @@ public class Fire : MonoBehaviour
 
         Died?.Invoke(this);
 
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayFireExtinguished(size == FireSize.Boss);
+
         if (GameManager.Instance != null)
         {
             float recovery = forestRecovery;

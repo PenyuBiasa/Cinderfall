@@ -15,6 +15,8 @@ public class MainMenu : MonoBehaviour
         Time.timeScale = 1f; // jaga-jaga kalau datang dari pause
         mainPanel.SetActive(true);
         settingsPanel.SetActive(false);
+        if (AudioManager.Instance != null)
+        AudioManager.Instance.PlayMusic(MusicTrack.MainMenu);
     }
 
     public void StartGame()

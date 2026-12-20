@@ -51,6 +51,9 @@ public class BurstController : MonoBehaviour
     {
         Charge01 = 0f;
 
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayBurst();
+
         // Salin daftar dulu karena api bisa padam saat kita loop
         List<Fire> targets = new List<Fire>(Fire.Active);
         foreach (Fire fire in targets)

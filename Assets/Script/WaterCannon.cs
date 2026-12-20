@@ -14,6 +14,13 @@ public class WaterCannon : MonoBehaviour
     [SerializeField] private float damagePerSecond = 15f;
     [SerializeField] private float sprayRadius = 0.6f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource sprayLoop;   // loop suara semprotan
+    [SerializeField] private AudioSource sizzleLoop;  // loop api kena air
+    [Range(0f, 1f)] [SerializeField] private float sprayVolume = 0.6f;
+    [Range(0f, 1f)] [SerializeField] private float sizzleVolume = 0.6f;
+    [SerializeField] private float audioFadeSpeed = 8f;
+
     // Public (read-only): dibaca CoverController
     public bool IsSpraying { get; private set; }
 
@@ -23,14 +30,21 @@ public class WaterCannon : MonoBehaviour
     {
         cam = Camera.main;
         Cursor.visible = false;
+
+        if (sprayLoop != null) { sprayLoop.loop = true; sprayLoop.volume = 0f; }
+        if (sizzleLoop != null) { sizzleLoop.loop = true; sizzleLoop.volume = 0f; }
     }
 
     private void Update()
     {
+        float dt = Time.unscaledDeltaTime;
+
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
         {
             IsSpraying = false;
             visual.Hide();
+            FadeLoop(sprayLoop, false, sprayVolume, dt);
+            FadeLoop(sizzleLoop, false, sizzleVolume, dt);
             return;
         }
 
@@ -39,6 +53,8 @@ public class WaterCannon : MonoBehaviour
         {
             IsSpraying = false;
             visual.Hide();
+            FadeLoop(sprayLoop, false, sprayVolume, dt);
+            FadeLoop(sizzleLoop, false, sizzleVolume, dt);
             return;
         }
 
@@ -58,6 +74,8 @@ public class WaterCannon : MonoBehaviour
         if (!IsSpraying)
         {
             visual.Hide();
+            FadeLoop(sprayLoop, false, sprayVolume, dt);
+            FadeLoop(sizzleLoop, false, sizzleVolume, dt);
             return;
         }
 
@@ -66,12 +84,31 @@ public class WaterCannon : MonoBehaviour
         float damage = damagePerSecond * upgrades.DamageMultiplier;
         float radius = sprayRadius;
 
+        bool hitAnyFire = false;
         Collider2D[] hits = Physics2D.OverlapCircleAll(mouse, radius, fireLayer);
         foreach (Collider2D hit in hits)
         {
             Fire fire = hit.GetComponent<Fire>();
             if (fire != null)
+            {
                 fire.TakeDamage(damage * Time.deltaTime);
+                hitAnyFire = true;
+            }
         }
+
+        FadeLoop(sprayLoop, true, sprayVolume, dt);
+        FadeLoop(sizzleLoop, hitAnyFire, sizzleVolume, dt);
+    }
+
+    private void FadeLoop(AudioSource src, bool on, float maxVolume, float dt)
+    {
+        if (src == null) return;
+
+        if (on && !src.isPlaying) src.Play();
+
+        float target = on ? maxVolume : 0f;
+        src.volume = Mathf.MoveTowards(src.volume, target, audioFadeSpeed * dt);
+
+        if (!on && src.volume <= 0f && src.isPlaying) src.Stop();
     }
 }

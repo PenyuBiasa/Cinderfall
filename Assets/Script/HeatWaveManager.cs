@@ -46,6 +46,12 @@ public class HeatWaveManager : MonoBehaviour
     {
         if (warningText != null) warningText.gameObject.SetActive(true);
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayHeatWarning();
+            AudioManager.Instance.PlayHeatWind();
+        }
+
         float t = 0f;
         while (t < warningDuration)
         {
