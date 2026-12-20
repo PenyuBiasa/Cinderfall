@@ -2577,10 +2577,7 @@ MonoBehaviour:
   damageToLargeFires: 40
   minCooldown: 10
   upgrades: {fileID: 1143997781}
-  waterSheet: {fileID: 848457185}
-  sweepDuration: 0.8
-  startY: 8
-  endY: -8
+  waterVFX: {fileID: 1449515498}
 --- !u!4 &542021443
 Transform:
   m_ObjectHideFlags: 0
@@ -2626,7 +2623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b26576ad19ceb34eb4437970e114554, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fireLoop: {fileID: 8300000, guid: ee3de10a7ce52bf41b72cc48a377ab47, type: 3}
+  fireLoop: {fileID: 8300000, guid: ebf490adf994c0b4797e6737fa4c1da6, type: 3}
   maxVolume: 1
   firesForFullVolume: 10
   fadeSpeed: 2
@@ -3639,7 +3636,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &848457185
 Transform:
   m_ObjectHideFlags: 0
@@ -10938,6 +10935,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442062885}
   m_CullTransparentMesh: 1
+--- !u!1 &1449515497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1449515499}
+  - component: {fileID: 1449515498}
+  m_Layer: 0
+  m_Name: WaterSwipeVFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1449515498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449515497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2665cd4576798a243a61350175e0ce5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCamera: {fileID: 519420031}
+  vfxLayer: WaterVFX
+  densityShader: {fileID: 4800000, guid: 2bdb0bdbd467cbc4db78ad6116fb123f, type: 3}
+  compositeShader: {fileID: 4800000, guid: 88f10302fc193b748b7d46c8c7bfe420, type: 3}
+  sortingOrder: 6
+  rtHeight: 640
+  groundY: -3.5
+  maxParticles: 2500
+  duration: 0.7
+  flow: 1
+  width: 70
+  startFallSpeed: 650
+  gravity: 1000
+  inheritSwipe: 0
+  wind: 0
+  spread: 0.7
+  breakup: 0.8
+  splash: 1
+  smoke: 1
+  simFps: 30
+  noiseScroll: 1.6
+  noiseScale: 1.4
+  noiseWarp: 0.6
+  threshold: 0
+  dissolve: 0.3
+  outlineWidth: 0.06
+  outlineColor: {r: 0.07, g: 0.25, b: 0.55, a: 1}
+  bodyColor: {r: 0.2, g: 0.58, b: 0.95, a: 1}
+  rimColor: {r: 0.62, g: 0.9, b: 1, a: 1}
+--- !u!4 &1449515499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449515497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.22133723, y: -0.20548078, z: -0.009055633}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453506619
 GameObject:
   m_ObjectHideFlags: 0
@@ -13300,3 +13370,4 @@ SceneRoots:
   - {fileID: 1341258664}
   - {fileID: 568822998}
   - {fileID: 971058349}
+  - {fileID: 1449515499}

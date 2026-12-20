@@ -14,19 +14,11 @@ public class BurstController : MonoBehaviour
     [SerializeField] private UpgradeManager upgrades;
 
     [Header("Visual")]
-    [SerializeField] private Transform waterSheet;
-    [SerializeField] private float sweepDuration = 0.8f;
-    [SerializeField] private float startY = 8f;
-    [SerializeField] private float endY = -8f;
+    [SerializeField] private WaterSwipeVFX waterVFX;
 
     // Public (read-only): dibaca HUD
     public float Charge01 { get; private set; }
     public bool IsReady => Charge01 >= 1f;
-
-    private void Start()
-    {
-        waterSheet.gameObject.SetActive(false);
-    }
 
     private void Update()
     {
@@ -50,35 +42,35 @@ public class BurstController : MonoBehaviour
     private void Activate()
     {
         Charge01 = 0f;
-
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlayBurst();
+        float damage = damageToLargeFires + upgrades.BurstDamageBonus;
 
         // Salin daftar dulu karena api bisa padam saat kita loop
         List<Fire> targets = new List<Fire>(Fire.Active);
-        foreach (Fire fire in targets)
-        {
-            if (fire != null)
-                fire.ApplyBurst(damageToLargeFires + upgrades.BurstDamageBonus);
-        }
 
-        StartCoroutine(Sweep());
+        if (waterVFX != null)
+        {
+            waterVFX.Play();
+            foreach (Fire fire in targets)
+            {
+                if (fire != null)
+                    StartCoroutine(HitAfter(fire, damage, waterVFX.HitDelay(fire.transform.position)));
+            }
+        }
+        else
+        {
+            foreach (Fire fire in targets)
+            {
+                if (fire != null)
+                    fire.ApplyBurst(damage);
+            }
+        }
     }
 
-    private IEnumerator Sweep()
+    // Api baru terkena saat air tiba di posisinya
+    private IEnumerator HitAfter(Fire fire, float damage, float delay)
     {
-        waterSheet.gameObject.SetActive(true);
-
-        float t = 0f;
-        while (t < sweepDuration)
-        {
-            t += Time.deltaTime;
-            Vector3 p = waterSheet.position;
-            p.y = Mathf.Lerp(startY, endY, t / sweepDuration);
-            waterSheet.position = p;
-            yield return null;
-        }
-
-        waterSheet.gameObject.SetActive(false);
+        yield return new WaitForSeconds(delay);
+        if (fire != null)
+            fire.ApplyBurst(damage);
     }
 }
