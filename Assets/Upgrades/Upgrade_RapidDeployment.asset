@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Rapid Deployment
   description: -4 detik cooldown burst (min 10 detik)
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8075478e86778564b94e6a7038c099a9, type: 3}
   type: 5
   category: 1
   rarity: 2

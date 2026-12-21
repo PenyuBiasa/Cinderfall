@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Quick Reload
   description: +25% kecepatan refill
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cf2e980c1667b804c9b3577528f470f7, type: 3}
   type: 1
   category: 1
   rarity: 0

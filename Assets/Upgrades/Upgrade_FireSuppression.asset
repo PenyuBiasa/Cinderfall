@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Fire Suppression
   description: -15% kebakaran hutan instan
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 26a38007b3f5e2144960fe86f88d1d1e, type: 3}
   type: 8
   category: 0
   rarity: 2

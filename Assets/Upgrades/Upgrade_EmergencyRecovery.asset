@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Emergency Recovery
   description: +1 nyawa instan
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8a31193b3d9d7b34481ba5d26caaf320, type: 3}
   type: 6
   category: 2
   rarity: 1

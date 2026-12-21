@@ -52,6 +52,9 @@ public class AudioManager : MonoBehaviour
             music[i].loop = true;
             music[i].volume = 0f;
         }
+
+        MusicSetting = PlayerPrefs.GetFloat(MusicKey, 1f);
+        SfxSetting = PlayerPrefs.GetFloat(SfxKey, 1f);
     }
 
     // ---------- Music ----------
@@ -92,13 +95,13 @@ public class AudioManager : MonoBehaviour
             t += Time.unscaledDeltaTime;
             float k = Mathf.Clamp01(t / fadeDuration);
             from.volume = Mathf.Lerp(fromStart, 0f, k);
-            to.volume = Mathf.Lerp(0f, musicVolume, k);
+            to.volume = Mathf.Lerp(0f, musicVolume * MusicSetting, k);
             yield return null;
         }
 
         from.Stop();
         from.volume = 0f;
-        to.volume = musicVolume;
+        to.volume = musicVolume * MusicSetting;
     }
 
     // ---------- SFX ----------
@@ -123,6 +126,26 @@ public class AudioManager : MonoBehaviour
             lastPlayed[clip] = Time.unscaledTime;
         }
 
-        sfxSource.PlayOneShot(clip, sfxVolume);
+        sfxSource.PlayOneShot(clip, sfxVolume * SfxSetting);
+    }
+
+    private const string MusicKey = "MusicVolume";
+    private const string SfxKey = "SfxVolume";
+
+    // Nilai dari slider (0-1)
+    public float MusicSetting { get; private set; } = 1f;
+    public float SfxSetting { get; private set; } = 1f;
+
+    public void SetMusicVolume(float value)
+    {
+        MusicSetting = value;
+        PlayerPrefs.SetFloat(MusicKey, value);
+        music[active].volume = musicVolume * value;
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        SfxSetting = value;
+        PlayerPrefs.SetFloat(SfxKey, value);
     }
 }

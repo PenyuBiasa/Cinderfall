@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Efficient Extinguishing
   description: "pengali \xD72 pada recovery per stack"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c474c98ab77fe8548aa649b42df05a21, type: 3}
   type: 9
   category: 3
   rarity: 3

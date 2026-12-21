@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Heavy Payload
   description: +15 damage burst ke api sedang/boss
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9274d79577e77a446860b6aec35ee16b, type: 3}
   type: 4
   category: 0
   rarity: 1

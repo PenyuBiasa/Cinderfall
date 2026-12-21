@@ -3,23 +3,27 @@ using UnityEngine.UI;
 
 public class SettingsMenu : MonoBehaviour
 {
-    [SerializeField] private Slider volumeSlider;
-
-    private const string VolumeKey = "MasterVolume";
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider sfxSlider;
 
     private void Start()
     {
-        float savedVolume = PlayerPrefs.GetFloat(VolumeKey, 1f);
-        AudioListener.volume = savedVolume;
+        AudioManager audio = AudioManager.Instance;
+        if (audio == null)
+        {
+            Debug.LogWarning("AudioManager tidak ada di scene!");
+            return;
+        }
 
-        volumeSlider.SetValueWithoutNotify(savedVolume);
-        volumeSlider.onValueChanged.AddListener(SetVolume);
+        musicSlider.SetValueWithoutNotify(audio.MusicSetting);
+        sfxSlider.SetValueWithoutNotify(audio.SfxSetting);
+
+        musicSlider.onValueChanged.AddListener(audio.SetMusicVolume);
+        sfxSlider.onValueChanged.AddListener(audio.SetSfxVolume);
     }
 
-    public void SetVolume(float value)
+    private void OnDisable()
     {
-        AudioListener.volume = value;
-        PlayerPrefs.SetFloat(VolumeKey, value);
         PlayerPrefs.Save();
     }
 }

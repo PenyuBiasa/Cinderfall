@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &619121261637668508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2262239540412903506}
+  - component: {fileID: 9221143536566161085}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2262239540412903506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619121261637668508}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.0626434, y: -0.622043, z: -0.00081329676}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9221143536566161085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619121261637668508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df834ced1b96b174e8d11c318d49f6a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuMusic: {fileID: 8300000, guid: 11928139106d966409f9b61eeae91ae0, type: 3}
+  inGameMusic: {fileID: 8300000, guid: 11928139106d966409f9b61eeae91ae0, type: 3}
+  bossMusic: {fileID: 8300000, guid: 4eb82bf089b830845b3877eeb37230f5, type: 3}
+  musicVolume: 0.5
+  fadeDuration: 1
+  fireExtinguished: {fileID: 8300000, guid: cb01d160525d464488f12283ae6e1a96, type: 3}
+  bossExtinguished: {fileID: 8300000, guid: cb01d160525d464488f12283ae6e1a96, type: 3}
+  heatWarning: {fileID: 8300000, guid: f96c52cd26074ff47bd2a2d6e004dac9, type: 3}
+  heatWind: {fileID: 8300000, guid: a7bedc68fd58305469d2b3284225199d, type: 3}
+  burst: {fileID: 8300000, guid: c07f2e1a7ac563f4f815e92bae1b2b96, type: 3}
+  sfxVolume: 1

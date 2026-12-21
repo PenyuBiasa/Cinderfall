@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Expanded Tank
   description: +25 kapasitas tangki
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 481111663dbcbaf478b32fa8a364f648, type: 3}
   type: 2
   category: 1
   rarity: 1

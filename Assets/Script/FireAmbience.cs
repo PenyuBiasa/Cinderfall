@@ -27,6 +27,8 @@ public class FireAmbience : MonoBehaviour
             ? 0f
             : Mathf.Clamp01((float)Fire.Active.Count / firesForFullVolume) * maxVolume;
 
+        if (AudioManager.Instance != null) target *= AudioManager.Instance.SfxSetting;
+
         if (target > 0f && !source.isPlaying) source.Play();
 
         source.volume = Mathf.MoveTowards(source.volume, target, fadeSpeed * Time.unscaledDeltaTime);

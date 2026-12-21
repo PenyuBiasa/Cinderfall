@@ -106,7 +106,8 @@ public class WaterCannon : MonoBehaviour
 
         if (on && !src.isPlaying) src.Play();
 
-        float target = on ? maxVolume : 0f;
+        float sfx = AudioManager.Instance != null ? AudioManager.Instance.SfxSetting : 1f;
+        float target = on ? maxVolume * sfx : 0f;
         src.volume = Mathf.MoveTowards(src.volume, target, audioFadeSpeed * dt);
 
         if (!on && src.volume <= 0f && src.isPlaying) src.Stop();
