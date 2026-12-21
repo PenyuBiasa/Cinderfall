@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 public class HeatWaveManager : MonoBehaviour
 {
+    public enum HeatPhase { None, Warning, Impact }
+    public HeatPhase Phase { get; private set; } = HeatPhase.None;
+
     [Header("Timing")]
     [SerializeField] private float minInterval = 8f;
     [SerializeField] private float maxInterval = 15f;
@@ -37,8 +40,14 @@ public class HeatWaveManager : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(Random.Range(minInterval, maxInterval));
+
+            Phase = HeatPhase.Warning;
             yield return StartCoroutine(Warning());
+
+            Phase = HeatPhase.Impact;
             yield return StartCoroutine(Impact());
+
+            Phase = HeatPhase.None;
         }
     }
 
