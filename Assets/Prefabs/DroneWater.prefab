@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6680636031618965903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1923723104232046829}
+  - component: {fileID: 9094957029448753131}
+  m_Layer: 0
+  m_Name: DroneWater
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1923723104232046829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6680636031618965903}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9094957029448753131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6680636031618965903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ec4efef08e8be418fb95ec5aa4c045, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  densityShader: {fileID: 4800000, guid: 194152f1f86bf584fabd6f880b31091c, type: 3}
+  compositeShader: {fileID: 4800000, guid: 88204cb066c3fae43972a401c6d7c636, type: 3}
+  outline: {r: 0.07, g: 0.25, b: 0.55, a: 1}
+  body: {r: 0.2, g: 0.58, b: 0.95, a: 1}
+  rim: {r: 0.62, g: 0.9, b: 1, a: 1}
+  pourWidth: 70
+  particlesPerSecond: 220
+  particleWidth: 22
+  startSpeed: 350
+  gravity: 1000
+  spread: 0.5
+  splash: 1
+  smoke: 1
+  sortingOrder: 8
+  simFps: 30

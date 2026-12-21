@@ -14,6 +14,11 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text reasonText;
 
+    [Header("Drone")]
+    [SerializeField] private DroneSkill drone;
+    [SerializeField] private TMP_Text droneText;
+    [SerializeField] private Slider droneGauge;
+
     [Header("Burst")]
     [SerializeField] private BurstController burst;
     [SerializeField] private Slider burstGauge;
@@ -45,6 +50,15 @@ public class HUD : MonoBehaviour
 
         burstGauge.value = burst.Charge01;
         burstText.text = burst.IsReady ? "BURST SIAP [Q]" : $"Burst {burst.Charge01 * 100f:0}%";
+
+        if (drone != null)
+        {
+            if (droneGauge != null)
+                droneGauge.value = drone.Charge01;
+
+            if (droneText != null)
+                droneText.text = drone.IsReady ? "DRONE SIAP [E]" : $"Drone {drone.Charge01 * 100f:0}%";
+        }
 
         waterGauge.value = tank.Level01;
         waterFill.color = tank.IsReloading ? reloadColor : normalColor;
