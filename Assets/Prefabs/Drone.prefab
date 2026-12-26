@@ -134,7 +134,7 @@ MonoBehaviour:
   smoothTime: 0.35
   maxSpeed: 12
   hoverHeight: 2.5
-  damagePerSecond: 200
+  damagePerSecond: 65
   sprayDuration: 2.5
   waterPrefab: {fileID: 9094957029448753131, guid: 9f67d4ad809607844a0db20c4f144bc9, type: 3}
   nozzle: {fileID: 1267390940654676374}

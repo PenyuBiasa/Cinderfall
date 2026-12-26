@@ -10998,7 +10998,7 @@ MonoBehaviour:
   uncommonColor: {r: 0.3, g: 0.6, b: 1, a: 1}
   rareColor: {r: 0.65, g: 0.4, b: 0.95, a: 1}
   epicColor: {r: 1, g: 0.5, b: 0.15, a: 1}
-  holdToClaim: 1
+  holdToClaim: 0
 --- !u!114 &1194127756
 MonoBehaviour:
   m_ObjectHideFlags: 0

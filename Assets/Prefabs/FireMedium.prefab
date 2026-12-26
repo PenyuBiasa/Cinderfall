@@ -136,7 +136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   size: 1
   maxHP: 50
-  burnRate: 0.3
+  burnRate: 0.5
   forestRecovery: 1.5
 --- !u!114 &1352618929061873720
 MonoBehaviour:
